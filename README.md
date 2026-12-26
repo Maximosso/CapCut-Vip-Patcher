@@ -56,7 +56,8 @@ g++ -std=c++20 -O2 -Iincludes main.cpp `
   src/patcher/RemoteProcess.cpp src/patcher/CapCutLocator.cpp `
   src/patcher/Patcher.cpp src/launcher/Tui.cpp `
   src/launcher/Launcher.cpp -o CapCutVIP.exe `
-  -static-libgcc -static-libstdc++
+  -static -static-libgcc -static-libstdc++
 ```
 
-The build produces `CapCutVIP.exe` in the repository root.
+The build produces `CapCutVIP.exe` in the repository root. The `-static` flag
+links the MinGW runtime statically, so no extra runtime DLLs are needed.
